@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Sigils — a duelling card game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="table" aria-label="Ember Sigils card duel">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> EMBER SIGILS</div>
+    <div id="round-label" class="pill">Round 1</div>
+    <div id="score-label" class="pill">Score 0</div>
+    <button id="mute-btn" class="pill btn" type="button" title="Sound on/off (M)">♪ Sound</button>
+  </header>
+
+  <section id="warden-row" aria-label="Opponent">
+    <div id="warden-card" class="fighter">
+      <div class="portrait warden-portrait" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 4 L48 22 L42 52 L32 60 L22 52 L16 22 Z" fill="#2b1d3a"/><path d="M32 12 L42 24 L38 46 L32 52 L26 46 L22 24 Z" fill="#4a2c6d"/><circle cx="25" cy="30" r="3.4" fill="#ffb347"/><circle cx="39" cy="30" r="3.4" fill="#ffb347"/><path d="M24 42 Q32 47 40 42" stroke="#ffb347" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M32 4 L36 14 L32 18 L28 14 Z" fill="#ff7a3c"/></svg>
+      </div>
+      <div class="fighter-info">
+        <div class="fighter-name">THE ASH WARDEN <span id="warden-status" class="status"></span></div>
+        <div class="hpbar"><div id="warden-hp-fill" class="hp-fill enemy"></div><span id="warden-hp-text" class="hp-text">30 / 30</span></div>
+        <div id="warden-shield" class="shield-line">🛡 Shield 0</div>
+      </div>
+      <div id="intent" class="intent" role="status"></div>
+    </div>
+    <div id="warden-hand" class="back-hand" aria-label="Warden's hand"></div>
+  </section>
+
+  <section id="midfield" aria-label="Played sigils">
+    <div class="pile" id="deck-pile"><div class="pile-card back"></div><span id="deck-count">Deck 19</span></div>
+    <div id="sigil-zone">
+      <div id="combo-meter">Play two cards of one suit for <b>Resonance</b> · three suits for <b>Prism</b></div>
+      <div id="sigil-row"></div>
+      <div id="log-line" role="status" aria-live="polite">Your move — read the Warden's intent, then answer it.</div>
+    </div>
+    <div class="pile" id="discard-pile"><div class="pile-card discard"></div><span id="discard-count">Discard 0</span></div>
+  </section>
+
+  <section id="player-row" aria-label="You">
+    <div id="player-card" class="fighter">
+      <div class="portrait hero-portrait" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#123a3a"/><path d="M32 10 Q44 24 38 38 Q34 46 32 50 Q30 46 26 38 Q20 24 32 10Z" fill="#ff9a3c"/><path d="M32 24 Q38 32 34 40 Q32 43 30 40 Q26 32 32 24Z" fill="#ffd23c"/></svg>
+      </div>
+      <div class="fighter-info">
+        <div class="fighter-name">YOU, THE SIGIL-BEARER <span id="player-status" class="status"></span></div>
+        <div class="hpbar"><div id="player-hp-fill" class="hp-fill hero"></div><span id="player-hp-text" class="hp-text">30 / 30</span></div>
+        <div id="player-shield" class="shield-line">🛡 Shield 0</div>
+      </div>
+      <div id="energy" aria-label="Ember energy"></div>
+    </div>
+    <button id="end-turn" type="button">End Turn ⏎</button>
+  </section>
+
+  <section id="hand" aria-label="Your hand"></section>
+  <footer id="hint">Click a card or press <b>1–5</b> to play · <b>E</b> end turn · <b>R</b> restart · <b>M</b> sound</footer>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-box"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
